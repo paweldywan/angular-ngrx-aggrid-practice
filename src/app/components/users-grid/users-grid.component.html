@@ -1,0 +1,19 @@
+<div class="users-grid-container">
+  <h2>Users Management (AG Grid Enterprise + NgRx)</h2>
+  
+  <div class="toolbar">
+    <button class="btn btn-primary" (click)="addNewUser()">Add New User</button>
+    <button class="btn btn-danger" (click)="deleteSelectedRows()">
+      Delete Selected
+    </button>
+  </div>
+
+  <ag-grid-angular
+    [rowData]="users$ | async"
+    [columnDefs]="columnDefs"
+    [defaultColDef]="defaultColDef"
+    [gridOptions]="gridOptions"
+    (gridReady)="onGridReady($event)"
+    domLayout="autoHeight"
+  />
+</div>
